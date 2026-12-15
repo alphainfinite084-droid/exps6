@@ -1,1 +1,34 @@
-feature text
+cd /c/405
+mkdir exp6t
+cd exp6t
+
+git clone https://github.com/alphainfinite084-droid/expp6.git local
+cd local
+
+git config user.email "you@example.com"
+git config user.name "Your Name"
+
+echo "Line 1: Welcome to our website" > site.txt
+git add .
+git commit -m "Initial commit"
+git push -u origin main
+
+git switch -c feature-branch
+
+echo "Line 2: Added login page" >> site.txt
+git add .
+git commit -m "Add login page (feature-branch)"
+git push -u origin feature-branch
+
+git switch main
+
+echo "Line 3: Updated homepage text" >> homepage.txt
+git add .
+git commit -m "Update homepage (main)"
+git push origin main
+
+git merge feature-branch -m "Merge feature-branch: add login page functionality"
+
+git push origin main
+
+git log --oneline --graph --all
